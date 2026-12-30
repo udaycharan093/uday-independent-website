@@ -7,6 +7,7 @@ function safeMedia(kind,value){const url=safeUrl(value);if(!url)return "";const 
 function link(label,url,cls="more"){const x=el("a",label,cls),safe=safeUrl(url);if(safe){x.href=safe;x.target="_blank";x.rel="noopener noreferrer"}else{const email=typeof url==="string"&&url.startsWith("mailto:")?safeEmail(url.slice(7)):"";if(email)x.href="mailto:"+email;else x.setAttribute("aria-disabled","true")}return x}
 const pages=[["index.html","Home","home"],["portfolio.html","Portfolio","portfolio"],["learning.html","Learning","learning"],["resources.html","Resources","resources"],["youtube.html","YouTube","youtube"],["instagram.html","Instagram","instagram"],["contact.html","Contact","contact"]];
 const nav=$("#navigation"),page=document.body.dataset.page;
+if(nav)nav.replaceChildren();
 for(const [url,label,key]of pages){const a=el("a",label,key===page?"active":"");a.href=url;if(key===page)a.setAttribute("aria-current","page");nav?.append(a)}
 const menu=$("#menu");menu?.addEventListener("click",()=>menu.setAttribute("aria-expanded",String(nav.classList.toggle("open"))));document.addEventListener?.("keydown",e=>{if(e.key==="Escape"&&nav?.classList.contains("open")){nav.classList.remove("open");menu?.setAttribute("aria-expanded","false");menu?.focus()}});
 let theme="dark";try{theme=localStorage.getItem("uday-independent-theme")||"dark"}catch{}if(!["dark","light"].includes(theme))theme="dark";document.documentElement.dataset.theme=theme;const themeBtn=$("#theme");
